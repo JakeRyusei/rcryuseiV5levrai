@@ -1,0 +1,431 @@
+# index.html
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recrutement DarkRP</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"Segoe UI", Arial, sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      background:linear-gradient(135deg,#020617,#0f172a,#1e3a8a);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      color:white;
+    }
+
+    .container{
+      width:100%;
+      max-width:750px;
+      background:rgba(15,23,42,.95);
+      border:1px solid rgba(96,165,250,.25);
+      border-radius:24px;
+      padding:32px;
+      box-shadow:0 0 40px rgba(37,99,235,.35);
+      animation:fadeIn .6s ease;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0;transform:translateY(20px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:24px;
+      gap:12px;
+    }
+
+    h1{
+      color:#60a5fa;
+      margin-bottom:6px;
+      font-size:32px;
+    }
+
+    .subtitle{
+      color:#cbd5e1;
+      font-size:14px;
+    }
+
+    .field{
+      margin-bottom:18px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:8px;
+      font-weight:600;
+      color:#dbeafe;
+    }
+
+    input, textarea{
+      width:100%;
+      padding:14px 16px;
+      border:none;
+      border-radius:14px;
+      background:#111827;
+      color:white;
+      font-size:15px;
+      outline:none;
+      border:1px solid #1f2937;
+      transition:.2s;
+    }
+
+    input:focus, textarea:focus{
+      border-color:#3b82f6;
+      box-shadow:0 0 0 4px rgba(59,130,246,.2);
+    }
+
+    textarea{
+      min-height:110px;
+      resize:vertical;
+    }
+
+    button{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:14px;
+      background:linear-gradient(135deg,#2563eb,#1d4ed8);
+      color:white;
+      font-size:16px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.2s;
+    }
+
+    button:hover{
+      transform:translateY(-1px);
+      box-shadow:0 10px 25px rgba(37,99,235,.35);
+    }
+
+    .small-btn{
+      width:auto;
+      padding:10px 14px;
+      font-size:14px;
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    .card{
+      background:#111827;
+      border:1px solid #1f2937;
+      border-radius:16px;
+      padding:18px;
+      margin-top:18px;
+    }
+
+    .card h3{
+      color:#93c5fd;
+      margin-bottom:10px;
+    }
+
+    .card p{
+      margin-bottom:8px;
+      line-height:1.5;
+    }
+
+    hr{
+      border:0;
+      border-top:1px solid #334155;
+      margin:12px 0;
+    }
+
+    .danger{
+      background:linear-gradient(135deg,#dc2626,#b91c1c);
+    }
+
+    @media (max-width:640px){
+      .container{
+        padding:22px;
+      }
+
+      .topbar{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      h1{
+        font-size:26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- PAGE 1 -->
+  <div id="page1">
+    <div class="topbar">
+      <div>
+        <h1>Recrutement DarkRP</h1>
+        <div class="subtitle">Candidature serveur RP</div>
+      </div>
+
+      <button class="small-btn" type="button" onclick="ouvrirRecruteur()">
+        🔒 Recruteur
+      </button>
+    </div>
+
+    <div class="field">
+      <label>Steam ID</label>
+      <input type="text" id="steamid" placeholder="STEAM_0:1:123456789">
+    </div>
+
+    <div class="field">
+      <label>Discord</label>
+      <input type="text" id="discord" placeholder="Pseudo#0000">
+    </div>
+
+    <div class="field">
+      <label>Nom Prénom IG</label>
+      <input type="text" id="nomig" placeholder="John Dupont">
+    </div>
+
+    <div class="field">
+      <label>Âge</label>
+      <input type="number" id="age" placeholder="18">
+    </div>
+
+    <button onclick="suivant()">Continuer</button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div id="page2" class="hidden">
+    <div class="topbar">
+      <div>
+        <h1>Questions RP</h1>
+        <div class="subtitle">Répondez sérieusement au questionnaire</div>
+      </div>
+
+      <button class="small-btn" type="button" onclick="retourAccueil()">
+        ⬅ Retour
+      </button>
+    </div>
+
+    <div class="field">
+      <label>1. Explique le New Life Rule (NLR).</label>
+      <textarea id="q1"></textarea>
+    </div>
+
+    <div class="field">
+      <label>2. Que signifie le FearRP ?</label>
+      <textarea id="q2"></textarea>
+    </div>
+
+    <div class="field">
+      <label>3. Qu'est-ce qu'un FreeKill ?</label>
+      <textarea id="q3"></textarea>
+    </div>
+
+    <div class="field">
+      <label>4. Le MetaGaming est-il autorisé ? Pourquoi ?</label>
+      <textarea id="q4"></textarea>
+    </div>
+
+    <div class="field">
+      <label>5. Combien de sommations faut-il faire avant de tirer sur quelqu'un ?</label>
+      <textarea id="q5"></textarea>
+    </div>
+
+    <div class="field">
+      <label>6. Peut-on ranger une arme dans son inventaire pendant une action RP ?</label>
+      <textarea id="q6"></textarea>
+    </div>
+
+    <div class="field">
+      <label>7. Combien de gendarmes minimum faut-il pour un braquage avec prise d'otage ?</label>
+      <textarea id="q7"></textarea>
+    </div>
+
+    <div class="field">
+      <label>8. Un cuisinier peut-il être braqué pour obtenir de la nourriture gratuitement ?</label>
+      <textarea id="q8"></textarea>
+    </div>
+
+    <div class="field">
+      <label>9. Comment doit être écrit un NomRP valide ?</label>
+      <textarea id="q9"></textarea>
+    </div>
+
+    <div class="field">
+      <label>10. Pourquoi souhaitez-vous rejoindre le serveur et qu'apporterez-vous à la communauté ?</label>
+      <textarea id="q10"></textarea>
+    </div>
+
+    <button onclick="envoyer()">Envoyer la candidature</button>
+  </div>
+
+  <!-- PAGE RECRUTEUR -->
+  <div id="recruteur" class="hidden">
+    <div class="topbar">
+      <div>
+        <h1>Espace Recruteur</h1>
+        <div class="subtitle">Consultation des candidatures enregistrées</div>
+      </div>
+
+      <button class="small-btn" type="button" onclick="retourAccueil()">
+        ⬅ Retour
+      </button>
+    </div>
+
+    <div id="loginBox">
+      <div class="field">
+        <label>Mot de passe recruteur</label>
+        <input type="password" id="mdp" placeholder="Mot de passe">
+      </div>
+
+      <button onclick="login()">Connexion</button>
+    </div>
+
+    <div id="adminPanel" class="hidden">
+      <button class="danger" onclick="supprimerTout()">
+        🗑️ Supprimer toutes les candidatures
+      </button>
+
+      <div id="liste"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function cacherToutesPages(){
+  document.getElementById('page1').classList.add('hidden');
+  document.getElementById('page2').classList.add('hidden');
+  document.getElementById('recruteur').classList.add('hidden');
+}
+
+function suivant(){
+  if(!steamid.value || !discord.value || !nomig.value || !age.value){
+    alert('Merci de remplir tous les champs.');
+    return;
+  }
+
+  cacherToutesPages();
+  document.getElementById('page2').classList.remove('hidden');
+}
+
+function retourAccueil(){
+  cacherToutesPages();
+  document.getElementById('page1').classList.remove('hidden');
+}
+
+function envoyer(){
+  const candidature = {
+    steamid: steamid.value,
+    discord: discord.value,
+    nomig: nomig.value,
+    age: age.value,
+    q1: q1.value,
+    q2: q2.value,
+    q3: q3.value,
+    q4: q4.value,
+    q5: q5.value,
+    q6: q6.value,
+    q7: q7.value,
+    q8: q8.value,
+    q9: q9.value,
+    q10: q10.value,
+    date: new Date().toLocaleString('fr-FR')
+  };
+
+  let data = JSON.parse(localStorage.getItem('candidatures') || '[]');
+  data.push(candidature);
+  localStorage.setItem('candidatures', JSON.stringify(data));
+
+  alert('Candidature envoyée avec succès !');
+
+  document.querySelectorAll('input, textarea').forEach(el => {
+    if(el.type !== 'password') el.value = '';
+  });
+
+  retourAccueil();
+}
+
+function ouvrirRecruteur(){
+  cacherToutesPages();
+
+  document.getElementById('recruteur').classList.remove('hidden');
+  document.getElementById('loginBox').classList.remove('hidden');
+  document.getElementById('adminPanel').classList.add('hidden');
+
+  mdp.value = '';
+}
+
+function login(){
+  if(mdp.value === 'admin123'){
+    document.getElementById('loginBox').classList.add('hidden');
+    document.getElementById('adminPanel').classList.remove('hidden');
+    afficher();
+  }else{
+    alert('Mot de passe incorrect');
+  }
+}
+
+function afficher(){
+  const liste = document.getElementById('liste');
+  const data = JSON.parse(localStorage.getItem('candidatures') || '[]');
+
+  liste.innerHTML = '';
+
+  if(data.length === 0){
+    liste.innerHTML = '<p style="color:#cbd5e1;margin-top:16px">Aucune candidature enregistrée.</p>';
+    return;
+  }
+
+  data.slice().reverse().forEach(c => {
+    liste.innerHTML += `
+      <div class="card">
+        <h3>${c.nomig} (${c.age} ans)</h3>
+
+        <p><b>SteamID :</b> ${c.steamid}</p>
+        <p><b>Discord :</b> ${c.discord}</p>
+        <p><b>Date :</b> ${c.date}</p>
+
+        <hr>
+
+        <p><b>NLR :</b> ${c.q1}</p>
+        <p><b>FearRP :</b> ${c.q2}</p>
+        <p><b>FreeKill :</b> ${c.q3}</p>
+        <p><b>MetaGaming :</b> ${c.q4}</p>
+        <p><b>Sommations :</b> ${c.q5}</p>
+        <p><b>Inventaire en action :</b> ${c.q6}</p>
+        <p><b>Gendarmes minimum :</b> ${c.q7}</p>
+        <p><b>Braquage cuisinier :</b> ${c.q8}</p>
+        <p><b>NomRP valide :</b> ${c.q9}</p>
+        <p><b>Motivation :</b> ${c.q10}</p>
+      </div>
+    `;
+  });
+}
+
+function supprimerTout(){
+  if(confirm('Supprimer toutes les candidatures ?')){
+    localStorage.removeItem('candidatures');
+    afficher();
+  }
+}
+</script>
+
+</body>
+</html>
+```
